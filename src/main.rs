@@ -228,7 +228,7 @@ impl<'a> S3LogEntryStr<'a> {
         // We can find the start and end and slice it out directly.
         let ts_start = initial_chunk.find('[')? + 1;
         let ts_end = initial_chunk.find(']')?;
-        let timestamp_str = &initial_chunk[ts_start..ts_end];
+        let timestamp = &initial_chunk[ts_start..ts_end];
 
         let mut post_ts_fields = initial_chunk[ts_end + 1..].split_whitespace();
         let remote_ip = post_ts_fields.next()?;
